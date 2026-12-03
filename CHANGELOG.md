@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/ocavue/prosemirror-safari-ime-span/compare/v1.0.2...v1.0.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* use OIDC publish ([#6](https://github.com/ocavue/prosemirror-safari-ime-span/issues/6)) ([627752a](https://github.com/ocavue/prosemirror-safari-ime-span/commit/627752aa529c2277a52ed7f0a6c68fbc77aadd00))
+
 ## [1.0.2](https://github.com/ocavue/prosemirror-safari-ime-span/compare/v1.0.1...v1.0.2) (2024-07-18)
 
 
