@@ -2,33 +2,45 @@ name: Release
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   version:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: google-github-actions/release-please-action@v4
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release-please
-        with:
-          release-type: node
     outputs:
-      release_created: ${{ steps.release-please.outputs.release_created }}
+      releases_created: ${{ steps.release-please.outputs.releases_created }}
 
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: [version]
-    if: ${{ needs.version.outputs.release_created }}
+    if: ${{ needs.version.outputs.releases_created == 'true' }}
+    permissions:
+      contents: read
+      # Publishes to npm with trusted publishing (OIDC), so no `NPM_TOKEN` is needed.
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: ./.github/actions/setup
 
       - name: Build
-        run: nr build
+        run: pnpm run build
 
-      - name: Publish to NPM
-        run: pnpm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm
+        run: pnpm publish --no-git-checks --provenance

@@ -1,9 +1,4 @@
-import {
-  Plugin,
-  PluginKey,
-  type EditorState,
-  type PluginSpec,
-} from 'prosemirror-state'
+import { Plugin, PluginKey, type EditorState, type PluginSpec } from 'prosemirror-state'
 import { Decoration, DecorationSet, type EditorView } from 'prosemirror-view'
 
 import { safari } from './browser'
