@@ -25,6 +25,16 @@ const spec: PluginSpec<undefined> = {
       },
     },
   },
+  view: () => ({ update: updateLayout }),
+}
+
+// After each composition update, Safari finds the composition text node
+// through the layout. A redraw of the widget during that update leaves the
+// layout stale, and Safari then ends the composition with its text selected.
+// https://github.com/prosekit/meowdown/issues/795
+// https://github.com/prosekit/meowdown/pull/796
+function updateLayout(view: EditorView): void {
+  if (isComposing) void view.dom.offsetHeight
 }
 
 function createDecorations(state: EditorState): DecorationSet | undefined {
