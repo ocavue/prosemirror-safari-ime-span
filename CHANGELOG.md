@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/ocavue/prosemirror-safari-ime-span/compare/v1.0.3...v1.0.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* keep IME compositions alive on view updates ([#8](https://github.com/ocavue/prosemirror-safari-ime-span/issues/8)) ([4ffb7f6](https://github.com/ocavue/prosemirror-safari-ime-span/commit/4ffb7f6ba23b0c186f1dad36dad85f9edb031e73))
+
 ## [1.0.3](https://github.com/ocavue/prosemirror-safari-ime-span/compare/v1.0.2...v1.0.3) (2026-12-03)
 
 
