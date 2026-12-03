@@ -37,5 +37,5 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Publish to npm
+      - name: Publish to npm with OIDC
         run: pnpm publish --no-git-checks --provenance
