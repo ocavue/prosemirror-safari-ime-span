@@ -31,13 +31,18 @@ function getDecorations(plugin: Plugin, view: EditorView) {
   return set instanceof DecorationSet ? set.find() : []
 }
 
-function compose(view: EditorView, type: 'compositionstart' | 'compositionend') {
+function compose(
+  view: EditorView,
+  type: 'compositionstart' | 'compositionend',
+) {
   view.dom.dispatchEvent(new CompositionEvent(type, { bubbles: true }))
 }
 
 function setSelection(view: EditorView, from: number, to: number = from) {
   const { state } = view
-  view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, from, to)))
+  view.dispatch(
+    state.tr.setSelection(TextSelection.create(state.doc, from, to)),
+  )
 }
 
 let view: EditorView | undefined
@@ -129,6 +134,8 @@ describe('imeSpan in other browsers', () => {
     compose(view, 'compositionstart')
 
     expect(getDecorations(plugin, view)).toEqual([])
-    expect(view.dom.querySelector('span.ProseMirror-safari-ime-span')).toBeNull()
+    expect(
+      view.dom.querySelector('span.ProseMirror-safari-ime-span'),
+    ).toBeNull()
   })
 })
